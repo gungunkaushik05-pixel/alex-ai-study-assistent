@@ -1,71 +1,137 @@
-# 📚 AI Study Assistant
+# 📚 Alex — AI-Powered PDF Study Assistant
 
-> An AI-powered study platform that helps students learn, revise, and test their knowledge from PDF documents.
+Alex is a full-stack study companion that turns any PDF into an interactive learning experience. Upload your notes or textbooks, chat with them, get instant summaries, auto-generated flashcards, and AI-created quizzes — all in one place.
 
-AI Study Assistant transforms study material into an interactive learning experience using **Google Gemini LLM**. Users can upload PDF documents, ask questions, generate summaries and flashcards, and create AI-powered quizzes from their study material.
+🔗 **Live App:** [alex-ai-study-assistent.vercel.app](https://alex-ai-study-assistent.vercel.app)
 
 ---
 
 ## ✨ Features
 
-### 📄 PDF Document Viewer
-- Upload and view study documents directly in the application.
-- Navigate through PDF pages using the built-in document viewer.
-
-### 💬 AI-Powered Document Chat
-- Ask questions about uploaded documents.
-- Get AI-generated answers based on the document content.
-- Powered by **Google Gemini LLM**.
-
-### 📝 AI Summarization
-- Generate concise summaries of study documents.
-- Quickly understand the key concepts from lengthy material.
-
-### 🗂️ AI Flashcards
-- Generate flashcards from document content.
-- Useful for quick revision and active recall.
-
-### 🧠 AI Quiz Generator
-- Generate multiple-choice quizzes from uploaded documents.
-- Choose between **5, 10, or 15 questions**.
-- Each question contains four options.
-- Select answers interactively and submit the quiz.
-
-### 📊 Quiz Results
-- Automatic score calculation.
-- View correct and incorrect answers.
-- Review quiz questions and answers after submission.
-
-### 🔐 User Authentication
-- User registration and login.
-- JWT-based authentication.
-- User-specific document access.
+- 🔐 **Secure Authentication** — JWT-based signup/login system
+- 📄 **PDF Upload & Management** — upload, organize, and revisit your study documents
+- 👀 **Embedded PDF Viewer** — read your documents directly in the app
+- 💬 **AI Chat with Your PDFs** — ask questions and get answers grounded in your document
+- 📝 **Smart Summarization** — instantly condense long documents into key points
+- 💡 **Concept Explanation** — get simplified breakdowns of complex topics
+- 🃏 **Auto-Generated Flashcards** — turn content into ready-to-study flashcard decks
+- 🧠 **AI Quiz Generation** — test your understanding with auto-created quizzes
+- 📊 **Quiz Analytics** — track your performance and progress over time
 
 ---
 
-## 🤖 AI & LLM
+## 🛠️ Tech Stack
 
-The application uses **Google Gemini as the Large Language Model (LLM)** to power its core AI features.
+| Layer | Technology |
+|---|---|
+| Frontend | React + Vite |
+| Backend | Node.js + Express |
+| Database | MongoDB (Mongoose ODM) |
+| AI | Google Gemini API |
+| File Storage | Cloudinary |
+| Auth | JWT + bcrypt |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Railway |
 
-### AI Capabilities
+---
 
-- Document-based question answering
-- Automatic document summarization
-- Flashcard generation
-- Multiple-choice quiz generation
-- Quiz answer evaluation
+## 🚀 Getting Started
 
-### AI Workflow
+### Prerequisites
+- Node.js (v18+)
+- MongoDB Atlas account
+- Google Gemini API key
+- Cloudinary account
 
-```text
-PDF Document
-      ↓
-Text Extraction
-      ↓
-Document Content
-      ↓
-Google Gemini LLM
-      ↓
- ┌─────────┬───────────┬────────────┐
- ↓         ↓           ↓            ↓
- Chat    Summary    Flashcards     Quiz
+### 1. Clone the repo
+```bash
+git clone https://github.com/gungunkaushik05-pixel/alex-ai-study-assistent.git
+cd alex-ai-study-assistent
+```
+
+### 2. Backend setup
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file in the `backend` folder:
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GEMINI_API_KEY=your_gemini_api_key
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+PORT=5000
+```
+
+Run the backend:
+```bash
+npm run dev
+```
+
+### 3. Frontend setup
+```bash
+cd ../frontend
+npm install
+```
+
+Create a `.env` file in the `frontend` folder:
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Run the frontend:
+```bash
+npm run dev
+```
+
+The app will be running at `http://localhost:5173` (frontend) and `http://localhost:5000` (backend).
+
+---
+
+## 📂 Project Structure
+
+```
+alex-ai-study-assistent/
+├── backend/
+│   ├── src/
+│   │   ├── config/       # DB & Cloudinary configuration
+│   │   ├── controllers/  # Route logic
+│   │   ├── models/       # Mongoose schemas
+│   │   ├── routes/       # API routes
+│   │   └── middleware/   # Auth & error handling
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   │   ├── components/   # Reusable UI components
+│   │   ├── pages/        # App pages/screens
+│   │   └── services/     # API service layer
+│   └── index.html
+└── README.md
+```
+
+---
+
+## 🌐 Deployment
+
+- **Frontend** is deployed on [Vercel](https://vercel.com)
+- **Backend** is deployed on [Railway](https://railway.app)
+- **Database** is hosted on [MongoDB Atlas](https://www.mongodb.com/atlas)
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome. Feel free to open a pull request or an issue.
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+Built with ❤️ by [Gungun Kaushik](https://github.com/gungunkaushik05-pixel)
